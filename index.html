@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinematic Exosuit</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  
+  <div id="main-view" class="hero-section">
+    <div id="test-message" style="display:none;">Frontend Loaded Successfully</div>
+    <div id="loading-overlay">134 frames loading...</div>
+
+    <!-- Phase 6 & 7 - Minimal UI Overlay -->
+    <div id="ui-overlay" style="display: none;">
+      <img id="brandingIcon" src="/assets/final proto.png" alt="Branding">
+      <div id="graphIcon" onclick="openPerformanceView()" ontouchstart="openPerformanceView()">
+        <div class="graph-bars">
+          <div class="bar bar1"></div>
+          <div class="bar bar2"></div>
+          <div class="bar bar3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 1 - Fixed Screen Layout -->
+    <div id="mainContainer">
+      <!-- Phase 4 - Image Wrapper with Precision Palm -->
+      <div id="imageWrapper">
+        <img id="mainImage" src="/assets/reactor.png" alt="Main View">
+        <div id="palmArea" onclick="toggleTaskPanel(event)" ontouchstart="toggleTaskPanel(event)"></div>
+      </div>
+    </div>
+
+    <div id="message" class="hidden"></div>
+
+    <!-- Phase 4 - Floating Task Panel -->
+    <div id="goalsPanel" class="hidden-panel">
+      
+      <div class="panel-header">
+        <div class="header-left">
+          <img src="/assets/final proto.png" alt="Icon">
+          <h2>Goals</h2>
+        </div>
+        <button class="close-btn" onclick="toggleTaskPanel(event)">✖</button>
+      </div>
+      <div id="progressText">0 / 0 tasks completed</div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('today')">TODAY</button>
+        <button class="tab-btn" onclick="switchTab('week')">WEEK</button>
+        <button class="tab-btn" onclick="switchTab('month')">MONTH</button>
+      </div>
+
+      <ul id="taskList"></ul>
+
+      <div class="input-row">
+        <input type="text" id="taskInput" placeholder="Add new goal..." autocomplete="off">
+        <button class="add-btn" onclick="addTask()">+</button>
+      </div>
+    </div>
+
+    <button id="reverseBtn" onclick="playReverse()" style="display: none;">Reverse Sequence</button>
+    <div id="error-message" style="display:none; color:red; position:absolute; top:80px; left:10px; z-index:100; font-weight:bold; background:rgba(0,0,0,0.8); padding:10px;">Asset loading failed</div>
+  </div>
+
+  <!-- Phase 10 - Graph Page View -->
+  <div id="performance-view" style="display: none;">
+    <button class="back-btn" onclick="closePerformanceView()">← Back</button>
+    
+    <div class="analytics-section">
+      <h2>Performance Insights</h2>
+      <div class="analytics-content visible">
+        <div class="graph-container">
+          <canvas id="analyticsGraph" width="220" height="220"></canvas>
+          <div id="graphPercentage" class="graph-center-text">0%</div>
+        </div>
+        <div class="analytics-details">
+          <h3>Task Completion Overview</h3>
+          <ul class="legend">
+            <li><span class="dot green"></span> Completed tasks</li>
+            <li><span class="dot orange"></span> In progress</li>
+            <li><span class="dot red"></span> Remaining work</li>
+          </ul>
+          <div id="analyticsSummaryText" class="summary-text">0 of 0 tasks completed overall</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/script.js"></script>
+  <script src="/text.js"></script>
+</body>
+</html>
